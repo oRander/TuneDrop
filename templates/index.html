@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WebMusic</title>
 
   <!-- Tailwind CDN -->
@@ -15,28 +16,28 @@
   </style>
 </head>
 
-<body class="bg-slate-900 min-h-screen flex items-center justify-center">
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-4">
 
-  <div class="w-full max-w-xl bg-slate-950 rounded-2xl shadow-xl p-8">
+  <div class="w-full max-w-xl bg-slate-950 rounded-2xl shadow-xl p-6 sm:p-8">
 
-    <h1 class="text-3xl font-bold text-center text-white mb-2">
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-white mb-2">
       ⚔ LâminaMusic
     </h1>
-    <p class="text-center text-slate-400 mb-8">
+    <p class="text-center text-slate-400 mb-8 text-sm sm:text-base md:text-lg">
       Adicione várias músicas em uma playlist do Spotify com um clique
     </p>
 
     {% if not logado %}
     <!-- NÃO LOGADO -->
-    <a href="/login" class="block w-full text-center bg-green-500 hover:bg-green-600 transition text-black font-semibold py-3 rounded-xl">
+    <a href="/login" class="block w-full text-center bg-green-500 hover:bg-green-600 transition text-black font-semibold py-3 rounded-xl text-sm sm:text-base">
       Conectar com Spotify
     </a>
 
     {% else %}
     <!-- LOGADO -->
-    <div class="flex justify-between items-center mb-4">
-      <span class="text-green-400 text-sm">Conectado ao Spotify</span>
-      <a href="/logout" class="text-red-400 text-sm hover:underline">
+    <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-2">
+      <span class="text-green-400 text-sm sm:text-base">Conectado ao Spotify</span>
+      <a href="/logout" class="text-red-400 text-sm sm:text-base hover:underline">
         Sair
       </a>
     </div>
@@ -44,32 +45,31 @@
     <form action="/add" method="POST" class="space-y-4">
 
       <div>
-        <label class="text-sm text-slate-300">URL da playlist</label>
-        <input type="text" name="playlist_url" required placeholder="https://open.spotify.com/playlist/..." class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-800 text-white focus:outline-none focus:ring-2 focus:ring-green-500" />
+        <label class="text-sm sm:text-base text-slate-300">URL da playlist</label>
+        <input type="text" name="playlist_url" required placeholder="https://open.spotify.com/playlist/..." class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-800 text-white focus:outline-none focus:ring-2 focus:ring-green-500 text-sm sm:text-base" />
       </div>
 
       <div>
-        <label class="text-sm text-slate-300">Músicas (uma por linha)</label>
-        <textarea name="musicas" rows="6" required placeholder="Nome da música - Artista" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-800 text-white focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"></textarea>
+        <label class="text-sm sm:text-base text-slate-300">Músicas (uma por linha)</label>
+        <textarea name="musicas" rows="6" required placeholder="Nome da música - Artista" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-800 text-white focus:outline-none focus:ring-2 focus:ring-green-500 resize-none text-sm sm:text-base"></textarea>
       </div>
 
-      <button type="submit" class="w-full bg-green-500 hover:bg-green-600 transition text-black font-semibold py-3 rounded-xl">
+      <button type="submit" class="w-full bg-green-500 hover:bg-green-600 transition text-black font-semibold py-3 rounded-xl text-sm sm:text-base">
         Adicionar músicas
       </button>
 
     </form>
 
-    <p class="text-xs text-center text-slate-500 mt-6">
+    <p class="text-xs sm:text-sm text-center text-slate-500 mt-6">
       Você está conectado ao Spotify
     </p>
     {% endif %}
+
     <!-- RODAPÉ -->
-    <footer class="w-full text-center text-slate-500 text-xs mt-10 mb-4">
+    <footer class="w-full text-center text-slate-500 text-xs sm:text-sm mt-10 mb-4">
       © 2026 Ordem Lâmina | Desenvolvido por Bruce Blade
     </footer>
   </div>
-
-
 
 </body>
 
