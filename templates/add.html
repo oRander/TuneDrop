@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WebMusic - Resultado</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -12,40 +13,44 @@
   </style>
 </head>
 
-<body class="bg-slate-900 min-h-screen flex flex-col items-center justify-start py-10">
+<body class="bg-slate-900 min-h-screen flex flex-col items-center justify-start py-10 px-4">
 
-  <div class="w-full max-w-xl bg-slate-950 rounded-2xl shadow-xl p-8">
+  <div class="w-full max-w-xl bg-slate-950 rounded-2xl shadow-xl p-6 sm:p-8">
 
-    <h1 class="text-3xl font-bold text-center text-white mb-4">
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-white mb-4">
       🎵 Resultado da Adição
     </h1>
 
-    <div class="flex justify-between items-center mb-6">
-      <span class="text-green-400 text-sm">Conectado ao Spotify</span>
-      <a href="/logout" class="text-red-400 text-sm hover:underline">
+    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-2">
+      <span class="text-green-400 text-sm sm:text-base">Conectado ao Spotify</span>
+      <a href="/logout" class="text-red-400 text-sm sm:text-base hover:underline">
         Sair
       </a>
     </div>
 
     <div class="space-y-4">
       {% for resultado in resultados %}
-      <div class="p-4 rounded-xl bg-slate-800 text-white flex justify-between items-center">
-        <span>{{ resultado }}</span>
+      <div class="p-3 sm:p-4 rounded-xl bg-slate-800 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
+        <span class="text-sm sm:text-base">{{ resultado }}</span>
         {% if "✔" in resultado %}
-        <span class="text-green-400 font-bold">✔</span>
+        <span class="text-green-400 font-bold text-lg sm:text-xl">✔</span>
         {% else %}
-        <span class="text-red-400 font-bold">❌</span>
+        <span class="text-red-400 font-bold text-lg sm:text-xl">❌</span>
         {% endif %}
       </div>
       {% endfor %}
     </div>
 
     <div class="mt-6 text-center">
-      <a href="/" class="inline-block bg-green-500 hover:bg-green-600 text-black font-semibold py-2 px-6 rounded-xl transition">
+      <a href="/" class="inline-block bg-green-500 hover:bg-green-600 text-black font-semibold py-2 px-6 rounded-xl transition text-sm sm:text-base">
         Voltar
       </a>
     </div>
 
+    <!-- RODAPÉ -->
+    <footer class="w-full text-center text-slate-500 text-xs sm:text-sm mt-10 mb-4">
+      © 2026 Ordem Lâmina | Desenvolvido por Bruce Blade
+    </footer>
   </div>
 
 </body>
