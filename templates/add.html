@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>WebMusic - Resultado</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-900 min-h-screen flex flex-col items-center justify-start py-10">
+
+  <div class="w-full max-w-xl bg-slate-950 rounded-2xl shadow-xl p-8">
+
+    <h1 class="text-3xl font-bold text-center text-white mb-4">
+      🎵 Resultado da Adição
+    </h1>
+
+    <div class="flex justify-between items-center mb-6">
+      <span class="text-green-400 text-sm">Conectado ao Spotify</span>
+      <a href="/logout" class="text-red-400 text-sm hover:underline">
+        Sair
+      </a>
+    </div>
+
+    <div class="space-y-4">
+      {% for resultado in resultados %}
+      <div class="p-4 rounded-xl bg-slate-800 text-white flex justify-between items-center">
+        <span>{{ resultado }}</span>
+        {% if "✔" in resultado %}
+        <span class="text-green-400 font-bold">✔</span>
+        {% else %}
+        <span class="text-red-400 font-bold">❌</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="mt-6 text-center">
+      <a href="/" class="inline-block bg-green-500 hover:bg-green-600 text-black font-semibold py-2 px-6 rounded-xl transition">
+        Voltar
+      </a>
+    </div>
+
+  </div>
+
+</body>
+
+</html>
