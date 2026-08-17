@@ -2,6 +2,10 @@ from flask import Flask, redirect, request, session, render_template
 from spotipy.oauth2 import SpotifyOAuth
 import os
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from services.spotify_service import (
     get_spotify_client,
     extrair_playlist_id,

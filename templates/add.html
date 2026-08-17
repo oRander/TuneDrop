@@ -4,54 +4,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebMusic - Resultado</title>
+
+  <title>TuneDrop - Resultado</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+
   <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .page-bg {
+      background:
+        radial-gradient(circle at top left, rgba(124, 58, 237, 0.22), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.18), transparent 35%),
+        #09090f;
+    }
+
+    .glass-card {
+      background: rgba(17, 17, 27, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-button {
+      background: linear-gradient(90deg, #7c3aed, #2563eb);
+    }
+
+    .gradient-button:hover {
+      background: linear-gradient(90deg, #6d28d9, #1d4ed8);
     }
   </style>
 </head>
 
-<body class="bg-slate-900 min-h-screen flex flex-col items-center justify-start py-10 px-4">
+<body class="page-bg min-h-screen text-white">
 
-  <div class="w-full max-w-xl bg-slate-950 rounded-2xl shadow-xl p-6 sm:p-8">
+  <main class="min-h-screen flex items-center justify-center px-4 py-10">
 
-    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-white mb-4">
-      🎵 Resultado da Adição
-    </h1>
+    <div class="w-full max-w-2xl">
 
-    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-2">
-      <span class="text-green-400 text-sm sm:text-base">Conectado ao Spotify</span>
-      <a href="/logout" class="text-red-400 text-sm sm:text-base hover:underline">
-        Sair
-      </a>
-    </div>
+      <!-- MARCA -->
+      <div class="text-center mb-8">
 
-    <div class="space-y-4">
-      {% for resultado in resultados %}
-      <div class="p-3 sm:p-4 rounded-xl bg-slate-800 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
-        <span class="text-sm sm:text-base">{{ resultado }}</span>
-        {% if "✔" in resultado %}
-        <span class="text-green-400 font-bold text-lg sm:text-xl">✔</span>
-        {% else %}
-        <span class="text-red-400 font-bold text-lg sm:text-xl">❌</span>
-        {% endif %}
+        <div
+          class="mx-auto mb-4 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-xl"
+          style="background: linear-gradient(135deg, #7c3aed, #2563eb);"
+        >
+          ♪
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Tune<span class="gradient-text">Drop</span>
+        </h1>
+
       </div>
-      {% endfor %}
+
+      <!-- CARD -->
+      <section class="glass-card rounded-3xl shadow-2xl p-6 sm:p-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+
+          <span
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-sm w-fit"
+          >
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Conectado ao Spotify
+          </span>
+
+          <a
+            href="/logout"
+            class="text-sm text-slate-400 hover:text-white transition"
+          >
+            Sair da conta
+          </a>
+
+        </div>
+
+        <div class="mb-8">
+
+          <h2 class="text-2xl sm:text-3xl font-bold">
+            Resultado da adição
+          </h2>
+
+          <p class="mt-2 text-slate-400">
+            Confira quais músicas foram encontradas e adicionadas à playlist.
+          </p>
+
+        </div>
+
+        <!-- RESULTADOS -->
+        <div class="space-y-3">
+
+          {% for resultado in resultados %}
+
+          {% if "✔" in resultado %}
+
+          <div
+            class="flex items-start gap-3 p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20"
+          >
+
+            <div
+              class="mt-0.5 w-8 h-8 shrink-0 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold"
+            >
+              ✓
+            </div>
+
+            <div class="min-w-0">
+
+              <p class="text-sm text-slate-500 mb-1">
+                Adicionada
+              </p>
+
+              <p class="text-sm sm:text-base text-slate-200 break-words">
+                {{ resultado.replace("✔ ", "") }}
+              </p>
+
+            </div>
+
+          </div>
+
+          {% else %}
+
+          <div
+            class="flex items-start gap-3 p-4 rounded-2xl bg-red-500/5 border border-red-500/20"
+          >
+
+            <div
+              class="mt-0.5 w-8 h-8 shrink-0 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center font-bold"
+            >
+              ×
+            </div>
+
+            <div class="min-w-0">
+
+              <p class="text-sm text-slate-500 mb-1">
+                Não encontrada
+              </p>
+
+              <p class="text-sm sm:text-base text-slate-200 break-words">
+                {{ resultado.replace("❌ ", "") }}
+              </p>
+
+            </div>
+
+          </div>
+
+          {% endif %}
+
+          {% endfor %}
+
+        </div>
+
+        <!-- BOTÃO -->
+        <a
+          href="/"
+          class="gradient-button mt-8 block w-full py-4 rounded-2xl text-center font-semibold text-white transition shadow-lg"
+        >
+          Adicionar mais músicas
+        </a>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="text-center text-slate-600 text-xs sm:text-sm mt-8">
+        © 2026 TuneDrop · Desenvolvido por Rander Carneiro
+      </footer>
+
     </div>
 
-    <div class="mt-6 text-center">
-      <a href="/" class="inline-block bg-green-500 hover:bg-green-600 text-black font-semibold py-2 px-6 rounded-xl transition text-sm sm:text-base">
-        Voltar
-      </a>
-    </div>
-
-    <!-- RODAPÉ -->
-    <footer class="w-full text-center text-slate-500 text-xs sm:text-sm mt-10 mb-4">
-      © 2026 Ordem Lâmina | Desenvolvido por Bruce Blade
-    </footer>
-  </div>
+  </main>
 
 </body>
 
