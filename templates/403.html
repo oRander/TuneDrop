@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TuneDrop - Acesso negado</title>
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="{{ url_for('static', filename='logo.png') }}"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --blue: #2f80ed;
+      --blue-light: #62b7ff;
+      --cyan: #38bdf8;
+      --violet: #725cff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .page-bg {
+      min-height: 100vh;
+
+      background:
+        radial-gradient(
+          circle at 15% 15%,
+          rgba(47, 128, 237, 0.12),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 85% 80%,
+          rgba(114, 92, 255, 0.10),
+          transparent 28%
+        ),
+        linear-gradient(
+          135deg,
+          #07101f,
+          #0a1629 55%,
+          #07111f
+        );
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-bg::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,0.018) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.018) 1px,
+          transparent 1px
+        );
+
+      background-size: 30px 30px;
+    }
+
+    .brand-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+
+      filter:
+        drop-shadow(
+          0 15px 30px
+          rgba(45, 135, 255, 0.18)
+        );
+    }
+
+    .gradient-text {
+      background:
+        linear-gradient(
+          90deg,
+          #62b7ff,
+          #38bdf8,
+          #725cff
+        );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    .main-card {
+      position: relative;
+
+      background:
+        linear-gradient(
+          150deg,
+          rgba(15, 29, 53, 0.96),
+          rgba(8, 19, 36, 0.98)
+        );
+
+      border:
+        1px solid
+        rgba(120, 180, 255, 0.16);
+
+      border-radius: 28px;
+
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.04);
+    }
+
+    .main-card::before {
+      content: "";
+
+      position: absolute;
+      inset: 5px -5px -5px 5px;
+
+      border:
+        1px solid
+        rgba(70, 145, 255, 0.15);
+
+      border-radius: 30px;
+
+      transform: rotate(-0.25deg);
+
+      pointer-events: none;
+
+      z-index: -1;
+    }
+
+    .error-circle {
+      width: 72px;
+      height: 72px;
+
+      margin: 0 auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius:
+        48% 52% 44% 56% /
+        55% 43% 57% 45%;
+
+      background:
+        rgba(248, 113, 113, 0.08);
+
+      border:
+        2px solid
+        rgba(248, 113, 113, 0.45);
+
+      color: #fca5a5;
+
+      font-size: 32px;
+      font-weight: 700;
+
+      transform: rotate(-2deg);
+    }
+
+    .scribble-circle {
+      position: relative;
+    }
+
+    .scribble-circle::after {
+      content: "";
+
+      position: absolute;
+
+      inset: -5px;
+
+      border:
+        1px solid
+        rgba(248, 113, 113, 0.24);
+
+      border-radius:
+        52% 48% 56% 44% /
+        45% 55% 47% 53%;
+
+      transform: rotate(5deg);
+    }
+
+    .scribble-line {
+      width: 120px;
+      height: 8px;
+
+      margin: 14px auto 0;
+
+      border-top:
+        2px solid #419bff;
+
+      border-radius: 50%;
+
+      transform: rotate(-2deg);
+
+      position: relative;
+    }
+
+    .scribble-line::after {
+      content: "";
+
+      position: absolute;
+
+      width: 90px;
+
+      left: 15px;
+      top: 3px;
+
+      border-top:
+        1px solid
+        rgba(114,92,255,.8);
+
+      transform:
+        rotate(3deg);
+    }
+
+    .primary-button {
+      position: relative;
+
+      background:
+        linear-gradient(
+          100deg,
+          #2477e8,
+          #3c9df5 55%,
+          #7164ee
+        );
+
+      box-shadow:
+        0 12px 30px
+        rgba(47, 128, 237, 0.22);
+
+      transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        filter .2s ease;
+    }
+
+    .primary-button::after {
+      content: "";
+
+      position: absolute;
+
+      inset: 4px -4px -4px 4px;
+
+      border:
+        1px solid
+        rgba(98, 183, 255, .25);
+
+      border-radius: inherit;
+
+      transform:
+        rotate(-.5deg);
+
+      z-index: -1;
+    }
+
+    .primary-button:hover {
+      transform:
+        translateY(-2px);
+
+      box-shadow:
+        0 16px 34px
+        rgba(47, 128, 237, .30);
+
+      filter:
+        brightness(1.07);
+    }
+
+    @media (max-width: 640px) {
+
+      .brand-logo {
+        width: 100px;
+        height: 100px;
+      }
+
+    }
+  </style>
+</head>
+
+
+<body class="page-bg text-white">
+
+  <main
+    class="relative z-10
+           min-h-screen
+           flex items-center
+           justify-center
+           px-4 py-10"
+  >
+
+    <div class="w-full max-w-xl">
+
+
+      <!-- MARCA -->
+
+      <header class="text-center mb-8">
+
+        <img
+          src="{{ url_for('static', filename='logo.png') }}"
+          alt="Logo TuneDrop"
+          class="brand-logo mx-auto"
+        />
+
+
+        <h1
+          class="text-3xl sm:text-4xl
+                 font-extrabold
+                 tracking-tight"
+        >
+          Tune<span class="gradient-text">Drop</span>
+        </h1>
+
+
+        <div class="scribble-line"></div>
+
+      </header>
+
+
+      <!-- CARD -->
+
+      <section
+        class="main-card
+               px-6 py-10
+               sm:px-10
+               text-center"
+      >
+
+
+        <!-- ÍCONE -->
+
+        <div
+          class="scribble-circle
+                 error-circle"
+        >
+          !
+        </div>
+
+
+        <!-- CÓDIGO -->
+
+        <p
+          class="handwritten
+                 text-red-300
+                 text-2xl
+                 mt-7"
+        >
+          erro {{ codigo if codigo else "403" }}
+        </p>
+
+
+        <!-- TÍTULO -->
+
+        <h2
+          class="text-2xl
+                 sm:text-3xl
+                 font-bold
+                 tracking-tight
+                 mt-1"
+        >
+          {{ titulo if titulo else "Acesso não autorizado" }}
+        </h2>
+
+
+        <!-- DESCRIÇÃO -->
+
+        <p
+          class="text-slate-400
+                 leading-relaxed
+                 mt-4
+                 max-w-md
+                 mx-auto"
+        >
+          {{ mensagem if mensagem else
+             "Sua conta Spotify ainda não possui acesso ao TuneDrop." }}
+        </p>
+
+
+        <div
+          class="mt-7
+                 rounded-2xl
+                 border
+                 border-blue-400/10
+                 bg-blue-400/5
+                 px-5 py-4"
+        >
+
+          <p
+            class="handwritten
+                   text-blue-300
+                   text-xl"
+          >
+            por que isso aconteceu?
+          </p>
+
+
+          <p
+            class="text-sm
+                   text-slate-500
+                   mt-1
+                   leading-relaxed"
+          >
+            O TuneDrop está atualmente em modo de desenvolvimento.
+            Apenas contas Spotify previamente autorizadas podem utilizar
+            todas as funções do aplicativo.
+          </p>
+
+        </div>
+
+
+        <a
+          href="/"
+
+          class="primary-button
+                 relative z-0
+                 mt-8
+                 block
+                 w-full
+                 py-4 px-6
+                 rounded-2xl
+                 text-center
+                 font-semibold
+                 text-white"
+        >
+          Voltar para o TuneDrop
+        </a>
+
+
+        <p
+          class="handwritten
+                 text-slate-500
+                 text-lg
+                 mt-5"
+        >
+          Se você deveria ter acesso, fale com o administrador.
+        </p>
+
+      </section>
+
+
+      <!-- FOOTER -->
+
+      <footer
+        class="text-center
+               text-slate-600
+               text-xs sm:text-sm
+               mt-9"
+      >
+
+        © 2026 TuneDrop
+
+        <span
+          class="text-slate-700
+                 mx-1"
+        >
+          •
+        </span>
+
+        Desenvolvido por Rander Carneiro
+
+      </footer>
+
+    </div>
+
+  </main>
+
+</body>
+
+</html>
