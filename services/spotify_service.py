@@ -1,10 +1,13 @@
+import time
+
 import spotipy
+from spotipy.exceptions import SpotifyException
 
 
 def get_spotify_client(token_info):
     return spotipy.Spotify(
         auth=token_info["access_token"],
-        requests_timeout=15,
+        requests_timeout=20,
         retries=3
     )
 
@@ -23,10 +26,10 @@ def extrair_playlist_id(url):
 
 def adicionar_musicas(sp, playlist_id, musicas):
     resultados = []
-    musicas_encontradas = []
+    uris_encontradas = []
 
     # ==========================
-    # 1. Buscar todas as músicas
+    # BUSCAR AS MÚSICAS
     # ==========================
     for nome in musicas:
         try:
@@ -36,73 +39,71 @@ def adicionar_musicas(sp, playlist_id, musicas):
                 limit=1
             )
 
-            tracks = (
-                busca
-                .get("tracks", {})
-                .get("items", [])
-            )
+            tracks = busca.get("tracks", {}).get("items", [])
 
             if tracks:
-                track = tracks[0]
-
-                musicas_encontradas.append(
-                    {
-                        "nome_original": nome,
-                        "uri": track["uri"]
-                    }
-                )
-
-                resultados.append(
-                    f"✔ {nome}"
-                )
-
+                uris_encontradas.append(tracks[0]["uri"])
+                resultados.append(f"✔ {nome}")
             else:
-                resultados.append(
-                    f"❌ {nome}"
+                resultados.append(f"❌ {nome}")
+
+        except SpotifyException as e:
+            print(f"Erro Spotify ao buscar '{nome}': {e}")
+            resultados.append(f"❌ {nome}")
+
+        except Exception as e:
+            print(f"Erro ao buscar '{nome}': {e}")
+            resultados.append(f"❌ {nome}")
+
+    # ==========================
+    # ADICIONAR AOS POUCOS
+    # ==========================
+
+    tamanho_lote = 10
+
+    for inicio in range(0, len(uris_encontradas), tamanho_lote):
+        lote = uris_encontradas[inicio:inicio + tamanho_lote]
+
+        while True:
+            try:
+                sp.playlist_add_items(
+                    playlist_id,
+                    lote
                 )
 
-        except Exception as e:
-            print(
-                f"Erro ao pesquisar '{nome}': {e}"
-            )
+                print(
+                    f"Lote adicionado: "
+                    f"{inicio + 1} até "
+                    f"{inicio + len(lote)}"
+                )
 
-            resultados.append(
-                f"❌ {nome}"
-            )
+                break
 
-    # ==========================
-    # 2. Adicionar em lotes
-    # ==========================
-    uris = [
-        musica["uri"]
-        for musica in musicas_encontradas
-    ]
+            except SpotifyException as e:
 
-    # Spotify aceita até 100 itens por requisição
-    tamanho_lote = 100
+                # Rate limit
+                if e.http_status == 429:
+                    retry_after = 5
 
-    for inicio in range(
-        0,
-        len(uris),
-        tamanho_lote
-    ):
-        lote = uris[
-            inicio:
-            inicio + tamanho_lote
-        ]
+                    if e.headers:
+                        retry_after = int(
+                            e.headers.get(
+                                "Retry-After",
+                                retry_after
+                            )
+                        )
 
-        try:
-            sp.playlist_add_items(
-                playlist_id,
-                lote
-            )
+                    print(
+                        f"Rate limit. "
+                        f"Aguardando {retry_after}s..."
+                    )
 
-        except Exception as e:
-            print(
-                f"Erro ao adicionar lote "
-                f"{inicio // tamanho_lote + 1}: {e}"
-            )
+                    time.sleep(retry_after)
+                    continue
 
-            raise
+                raise
+
+        # pequena pausa entre lotes
+        time.sleep(0.5)
 
     return resultados
