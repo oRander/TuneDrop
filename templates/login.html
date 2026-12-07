@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Entrar · TuneDrop{% endblock %}
+{% block body %}
+<main class="auth">
+  <section class="auth-card">
+    <img class="logo" src="{{ url_for('static', filename='logo.svg') }}" alt="">
+    <h1>Sua lista vira playlist.</h1>
+    <p class="lead">Cole os nomes das músicas, confira o que foi encontrado e mande tudo para uma playlist do Spotify de uma vez.</p>
+
+    <a class="btn btn-primary" href="{{ url_for('login') }}">Entrar com o Spotify</a>
+
+    <ol class="steps">
+      <li><b><span>1.</span> Escolha a playlist</b>Uma das suas, uma colaborativa ou uma nova.</li>
+      <li><b><span>2.</span> Cole a lista</b>Uma música por linha, no formato "Música - Artista".</li>
+      <li><b><span>3.</span> Revise e adicione</b>Troque versões erradas e ignore as que já estão lá.</li>
+    </ol>
+
+    <p class="fineprint">O TuneDrop só pede permissão para ler e editar suas playlists.</p>
+  </section>
+</main>
+{% endblock %}

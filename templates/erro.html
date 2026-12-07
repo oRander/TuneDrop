@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} · TuneDrop{% endblock %}
+{% block body %}
+<main class="auth">
+  <section class="auth-card">
+    <img class="logo" src="{{ url_for('static', filename='logo.svg') }}" alt="">
+    <div class="error-code">Erro {{ codigo }}</div>
+    <h1>{{ titulo }}</h1>
+    <p class="lead">{{ mensagem }}</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Voltar ao início</a>
+  </section>
+</main>
+{% endblock %}
