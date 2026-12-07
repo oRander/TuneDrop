@@ -4,6 +4,19 @@ Cole uma lista de músicas e mande todas para uma playlist do Spotify de uma vez
 
 **Demo:** https://tunedrop-nsh6.onrender.com
 
+![Escolhendo a playlist e colando a lista](docs/playlist.png)
+
+| Revisão antes de adicionar | No celular |
+| --- | --- |
+| ![Trocando a versão de uma faixa](docs/revisao.png) | <img src="docs/mobile.png" alt="Versão mobile" width="260"> |
+
+<details>
+<summary>Tela de login</summary>
+
+![Tela de login](docs/login.png)
+
+</details>
+
 ## O que ele faz
 
 - Lista as suas playlists (próprias e colaborativas) numa barra lateral. Também aceita o link de qualquer playlist em que você possa editar.
